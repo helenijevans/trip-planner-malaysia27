@@ -2,4 +2,10 @@ After editing and saving private/trip-source.html, copy this entire line into Te
 
 cd /Users/helenijevans/trip-planner-malaysia27 && node build-trip.mjs
 
-When prompted, type the same password you use to unlock index.html, then press Return. Terminal will confirm: Updated index.html from private/trip-source.html.
+When prompted, type the same password you use to unlock borneo.html, then press Return. Terminal will confirm: Updated borneo.html from private/trip-source.html.
+
+For the private Family & Friends Planner, after editing private/family-source.html, run:
+
+cd /Users/helenijevans/trip-planner-malaysia27 && node build-family.mjs
+
+When prompted, type the shared family password. This updates family-planner.html. Upload that encrypted page, not private/family-source.html.

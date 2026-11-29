@@ -1,2 +1,9 @@
 # The readable trip is for local editing only. Never publish it.
 private/trip-source.html
+# The readable family planner is for local editing only. Never publish it.
+private/family-source.html
+# The readable overview source is for local editing only. Never publish it.
+private/index-source.html
+private/index-gate.html
+# Password notes are local secrets; never commit or publish.
+private/password-notes.txt

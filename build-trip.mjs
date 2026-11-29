@@ -2,8 +2,8 @@ import { readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { createCipheriv, createDecipheriv, pbkdf2Sync, randomBytes } from 'node:crypto';
 
 const sourcePath = new URL('./private/trip-source.html', import.meta.url);
-const pagePath = new URL('./index.html', import.meta.url);
-const temporaryPath = new URL('./index.html.tmp', import.meta.url);
+const pagePath = new URL('./borneo.html', import.meta.url);
+const temporaryPath = new URL('./borneo.html.tmp', import.meta.url);
 const encryptedFields = /const salt=decode\('([^']+)'\),iv=decode\('([^']+)'\),ciphertext=decode\('([^']+)'\)/;
 
 function readHiddenPassword() {
@@ -37,7 +37,7 @@ try {
   const password = await readHiddenPassword();
   const outer = readFileSync(pagePath, 'utf8');
   const match = outer.match(encryptedFields);
-  if (!match) throw new Error('Could not find the encrypted trip in index.html.');
+  if (!match) throw new Error('Could not find the encrypted trip in borneo.html.');
 
   const salt = Buffer.from(match[1], 'base64');
   const key = pbkdf2Sync(password, salt, 600000, 32, 'sha256');
@@ -48,7 +48,7 @@ try {
     verifier.update(oldBytes.subarray(0, -16));
     verifier.final();
   } catch {
-    throw new Error('Incorrect password; index.html was not changed.');
+    throw new Error('Incorrect password; borneo.html was not changed.');
   }
 
   const source = readFileSync(sourcePath);
@@ -61,7 +61,7 @@ try {
   const replacement = `const salt=decode('${match[1]}'),iv=decode('${iv.toString('base64')}'),ciphertext=decode('${encrypted.toString('base64')}')`;
   writeFileSync(temporaryPath, outer.replace(match[0], replacement));
   renameSync(temporaryPath, pagePath);
-  console.log('Updated index.html from private/trip-source.html.');
+  console.log('Updated borneo.html from private/trip-source.html.');
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
