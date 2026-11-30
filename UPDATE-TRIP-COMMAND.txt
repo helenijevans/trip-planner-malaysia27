@@ -9,3 +9,9 @@ For the private Family & Friends Planner, after editing private/family-source.ht
 cd /Users/helenijevans/trip-planner-malaysia27 && node build-family.mjs
 
 When prompted, type the shared family password. This updates family-planner.html. Upload that encrypted page, not private/family-source.html.
+
+For the private To-Do List, after editing private/todo-source.html, run:
+
+cd /Users/helenijevans/trip-planner-malaysia27 && node build-todo.mjs
+
+When prompted, type the separate to-do password. This updates todo.html. Upload that encrypted page, not private/todo-source.html.

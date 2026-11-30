@@ -5,5 +5,8 @@ private/family-source.html
 # The readable overview source is for local editing only. Never publish it.
 private/index-source.html
 private/index-gate.html
+# The readable private to-do page and its lock template are local only.
+private/todo-source.html
+private/todo-gate.html
 # Password notes are local secrets; never commit or publish.
 private/password-notes.txt

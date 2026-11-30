@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { createCipheriv, createDecipheriv, pbkdf2Sync, randomBytes } from 'node:crypto';
+import { validateTripDates } from './validate-calendar.mjs';
 
 const sourcePath = new URL('./private/trip-source.html', import.meta.url);
 const pagePath = new URL('./borneo.html', import.meta.url);
@@ -55,6 +56,7 @@ try {
   if (!source.toString('utf8', 0, 40).startsWith('<!doctype html>')) {
     throw new Error('The editable source does not look like an HTML page.');
   }
+  validateTripDates(source.toString('utf8'));
   const iv = randomBytes(12);
   const cipher = createCipheriv('aes-256-gcm', key, iv);
   const encrypted = Buffer.concat([cipher.update(source), cipher.final(), cipher.getAuthTag()]);

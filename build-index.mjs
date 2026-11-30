@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { createCipheriv, createDecipheriv, pbkdf2Sync, randomBytes } from 'node:crypto';
+import { validateIndexDates } from './validate-calendar.mjs';
 
 const sourcePath = new URL('./private/index-source.html', import.meta.url);
 const templatePath = new URL('./private/index-gate.html', import.meta.url);
@@ -39,6 +40,7 @@ try {
   if (!source.toString('utf8', 0, 40).toLowerCase().startsWith('<!doctype html>')) {
     throw new Error('The editable overview source does not look like an HTML page.');
   }
+  validateIndexDates(source.toString('utf8'));
   const existing = readFileSync(pagePath, 'utf8');
   const existingMatch = existing.match(encryptedFields);
   const template = existingMatch ? existing : readFileSync(templatePath, 'utf8');
